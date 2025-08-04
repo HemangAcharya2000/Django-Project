@@ -1,0 +1,301 @@
+{% extends 'base.html' %}
+
+
+{% block body %}
+{% load static%}
+<style> 
+  
+
+</style>
+<div class="container-fluid" style="
+    padding-right: 1px;
+    padding-left: 0px;
+">
+<div id="carouselExampleFade" class="carousel slide carousel-fade" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="{% static 'E:\New folder\project1\static\h.jpg' %}"  width="500" height="600" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'E:\New folder\project1\static\wp6656051.jpg' %}" width="500" height="600" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'E:\New folder\project1\static\gta 5.jpg' %}"  width="500" height="600" class="d-block w-100" alt="...">
+    </div>
+  </div>
+    
+ </div>
+  
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+
+
+
+
+<h1 style="
+    position: absolute;
+    right: 726px;
+    padding: 30px;
+">  </h1>
+
+
+</body>
+</html>
+
+
+	
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.nav-link a:hover { color: #000 !important; }
+
+.flip-card {
+  background-color: transparent;
+  width: 300px;
+  height: 300px;
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-card-front {
+  background-color: #bbb;
+  color: black;
+}
+
+.flip-card-back {
+  background-color: #339966;
+  color: white;
+  transform: rotateY(180deg);
+}
+</style>
+</head>
+<body>
+
+<div class="flip-card" style="
+    position: absolute;
+    top: 845px;
+    left: 102px;
+">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <img src="{% static 'E:\New folder\project1\static\X.png' %}" alt="Avatar" style="width:300px;height:300px;">
+    </div>
+    <div class="flip-card-back">
+      <img src="{% static 'E:\New folder\project1\static\X.png' %}" alt="Avatar" style="width:300px;height:300px;">  
+      
+    </div>
+  </div>
+</div>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<body>
+
+<div class="w3-container" style="
+    position: absolute;
+    right: 124px;
+    top: 867px;
+"> 
+  <h2 id="a1">Minecraft</h2>
+  <p>London is the most populous city in the United Kingdom,
+  with a metropolitan area of over 9 million inhabitants.</p>
+  <hr>
+</div>
+
+
+<div class="flip-card" style="
+    position: absolute;
+    top: 1232px;
+    left: 102px;
+">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <img src="{% static 'E:\New folder\project1\static\c.jpg' %}" alt="Avatar" style="width:300px;height:300px;">
+    </div>
+    <div class="flip-card-back">
+      <img src="{% static 'E:\New folder\project1\static\c.jpg' %}" alt="Avatar" style="width:300px;height:300px;">
+    </div>
+  </div>
+</div>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<body>
+
+<div class="w3-container" style="
+    position: absolute;
+    right: 124px;
+    top: 1262px;
+"> 
+  <h2 id="a2">Valorant</h2>
+  <p>London is the most populous city in the United Kingdom,
+  with a metropolitan area of over 9 million inhabitants.</p>
+  <hr>
+</div>
+
+
+
+</body>
+</html>
+
+
+
+<div class="flip-card" style="
+    position: absolute;
+    top: 1614px;
+    left: 102px;
+">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <img src="{% static 'E:\New folder\project1\static\images.jfif' %}" alt="Avatar" style="width:300px;height:300px;">
+    </div>
+    <div class="flip-card-back">
+      <img src="{% static 'E:\New folder\project1\static\images.jfif' %}" alt="Avatar" style="width:300px;height:300px;">
+    </div>
+  </div>
+</div>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<body>
+
+<div class="w3-container" style="
+    position: absolute;
+    right: 124px;
+    top: 1650px;
+"> 
+  <h2 id="a3">Resident Eveil village</h2>
+  <p>London is the most populous city in the United Kingdom,
+  with a metropolitan area of over 9 million inhabitants.</p>
+  <hr>
+</div>
+
+
+
+</body>
+</html>
+
+
+<div class="flip-card" style="
+    position: absolute;
+    top: 2003px;
+    left: 102px;
+">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <img src="{% static 'E:\New folder\project1\static\i.jfif' %}" alt="Avatar" style="width:300px;height:300px;">
+    </div>
+    <div class="flip-card-back">
+    <img src="{% static 'E:\New folder\project1\static\i.jfif' %}" alt="Avatar" style="width:300px;height:300px;">
+    </div>
+  </div>
+</div>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<body>
+
+<div class="w3-container" style="
+    position: absolute;
+    right: 124px;
+    top: 2031px;
+"> 
+  <h2 id="a4">Gta 5</h2>
+  <p>London is the most populous city in the United Kingdom,
+  with a metropolitan area of over 9 million inhabitants.</p>
+  <hr>
+</div>
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+.footer {
+   position: relative;
+   left: 0;
+   bottom: 0;
+   width: 100%;
+   background-color: black;
+   color: white;
+   text-align: center;
+}
+</style>
+</head>
+<body>
+
+
+
+<div class="footer" style="
+    position: relative;
+    top: 1701px;
+    padding: 7px;
+    color:red;
+">
+  <p><h3> Thanks for visit ! </h3></p>
+</div>
+
+
+
+</body>
+</html> 
+{% endblock body %}
