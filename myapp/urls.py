@@ -9,4 +9,5 @@ urlpatterns = [
     path('info',views.info,name='info'),
     path('login',views.loginUser,name='login'),
     path('logout',views.logoutUser,name='logout'),
+    path('store',views.store,name='store'),
 ]

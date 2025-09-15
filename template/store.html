@@ -1,0 +1,420 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1f2e 0%, #2b3144 100%);
+        min-height: 100vh;
+    }
+
+    .hero-section {
+        padding: 120px 0 60px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('{% static "wp6656051.jpg" %}') center/cover;
+        opacity: 0.2;
+        z-index: 0;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        text-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+        background: linear-gradient(45deg, #ff3366, #ff9f66);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+    }
+
+    .game-grid {
+        padding: 2rem 0;
+    }
+
+    .game-card {
+        background: rgba(20, 23, 31, 0.9);
+        border: 2px solid rgba(255, 51, 102, 0.2);
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        margin-bottom: 2rem;
+        position: relative;
+    }
+
+    .game-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(255, 51, 102, 0.2);
+    }
+
+    .game-image {
+        position: relative;
+        overflow: hidden;
+        height: 250px;
+    }
+
+    .game-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .game-card:hover .game-image img {
+        transform: scale(1.1);
+    }
+
+    .game-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(0deg, rgba(20, 23, 31, 0.9) 0%, transparent 100%);
+        display: flex;
+        align-items: flex-end;
+        padding: 1.5rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .game-card:hover .game-overlay {
+        opacity: 1;
+    }
+
+    .game-content {
+        padding: 1.5rem;
+        color: #fff;
+    }
+
+    .game-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(45deg, #ff3366, #ff9f66);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .game-info {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .game-price {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #ff3366;
+        margin-bottom: 1rem;
+    }
+
+    .game-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: linear-gradient(45deg, #ff3366, #ff9f66);
+        color: #fff;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        z-index: 2;
+    }
+
+    .btn-buy {
+        background: linear-gradient(45deg, #ff3366, #ff9f66);
+        color: #fff;
+        border: none;
+        padding: 0.8rem 2rem;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        width: 100%;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-buy:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 51, 102, 0.3);
+        color: #fff;
+    }
+
+    .game-features {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.9rem;
+    }
+
+    .feature-item i {
+        margin-right: 0.5rem;
+        color: #ff3366;
+    }
+
+    .game-details {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        background: rgba(20, 23, 31, 0.95);
+        border-top: 1px solid rgba(255, 51, 102, 0.2);
+    }
+
+    .game-card.expanded .game-details {
+        max-height: 500px;
+    }
+
+    .details-content {
+        padding: 1.5rem;
+    }
+
+    .specs-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .specs-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.9rem;
+    }
+
+    .rating {
+        color: #ff3366;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+
+    .rating i {
+        margin-right: 0.2rem;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+{% load static %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container hero-content">
+        <h1 class="hero-title">Game Store</h1>
+        <p class="hero-subtitle">Discover the latest and greatest in gaming</p>
+    </div>
+</section>
+
+<!-- Game Grid Section -->
+<section class="game-grid">
+    <div class="container">
+        <div class="row">
+            <!-- Game Card 1 - GTA 5 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="game-card">
+                    <div class="game-badge">Best Seller</div>
+                    <div class="game-image">
+                        <img src="{% static 'gta 5.jpg' %}" alt="GTA 5">
+                        <div class="game-overlay">
+                            <button class="btn btn-buy">View Details</button>
+                        </div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Grand Theft Auto V</h3>
+                        <div class="game-info">Action-Adventure | Rockstar Games</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="game-features">
+                            <span class="feature-item"><i class="fas fa-users"></i>Multiplayer</span>
+                            <span class="feature-item"><i class="fas fa-globe"></i>Online</span>
+                        </div>
+                        <div class="game-price">$29.99</div>
+                        <button class="btn btn-buy">Add to Cart</button>
+                    </div>
+                    <div class="game-details">
+                        <div class="details-content">
+                            <ul class="specs-list">
+                                <li class="specs-item">
+                                    <span>Release Date</span>
+                                    <span>2013</span>
+                                </li>
+                                <li class="specs-item">
+                                    <span>Genre</span>
+                                    <span>Action, Adventure</span>
+                                </li>
+                                <li class="specs-item">
+                                    <span>Platform</span>
+                                    <span>PC, PS4, Xbox One</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Card 2 - Valorant -->
+            <div class="col-lg-4 col-md-6">
+                <div class="game-card">
+                    <div class="game-badge">Popular</div>
+                    <div class="game-image">
+                        <img src="{% static 'pubg.jpg' %}" alt="Valorant">
+                        <div class="game-overlay">
+                            <button class="btn btn-buy">View Details</button>
+                        </div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Valorant</h3>
+                        <div class="game-info">Tactical Shooter | Riot Games</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <div class="game-features">
+                            <span class="feature-item"><i class="fas fa-users"></i>5v5</span>
+                            <span class="feature-item"><i class="fas fa-trophy"></i>Competitive</span>
+                        </div>
+                        <div class="game-price">Free to Play</div>
+                        <button class="btn btn-buy">Download Now</button>
+                    </div>
+                    <div class="game-details">
+                        <div class="details-content">
+                            <ul class="specs-list">
+                                <li class="specs-item">
+                                    <span>Release Date</span>
+                                    <span>2020</span>
+                                </li>
+                                <li class="specs-item">
+                                    <span>Genre</span>
+                                    <span>Tactical Shooter</span>
+                                </li>
+                                <li class="specs-item">
+                                    <span>Platform</span>
+                                    <span>PC</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Card 3 - Resident Evil Village -->
+            <div class="col-lg-4 col-md-6">
+                <div class="game-card">
+                    <div class="game-badge">New Release</div>
+                    <div class="game-image">
+                        <img src="{% static 'h.jpg' %}" alt="Resident Evil Village">
+                        <div class="game-overlay">
+                            <button class="btn btn-buy">View Details</button>
+                        </div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Resident Evil Village</h3>
+                        <div class="game-info">Horror | Capcom</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="game-features">
+                            <span class="feature-item"><i class="fas fa-user"></i>Single Player</span>
+                            <span class="feature-item"><i class="fas fa-ghost"></i>Horror</span>
+                        </div>
+                        <div class="game-price">$59.99</div>
+                        <button class="btn btn-buy">Add to Cart</button>
+                    </div>
+                    <div class="game-details">
+                        <div class="details-content">
+                            <ul class="specs-list">
+                                <li class="specs-item">
+                                    <span>Release Date</span>
+                                    <span>2021</span>
+                                </li>
+                                <li class="specs-item">
+                                    <span>Genre</span>
+                                    <span>Survival Horror</span>
+                                </li>
+                                <li class="specs-item">
+                                    <span>Platform</span>
+                                    <span>PC, PS5, Xbox Series X</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    // Add click event to toggle game details
+    document.querySelectorAll('.game-card').forEach(card => {
+        const viewDetailsBtn = card.querySelector('.game-overlay .btn-buy');
+        viewDetailsBtn.addEventListener('click', () => {
+            card.classList.toggle('expanded');
+        });
+    });
+
+    // Animate cards on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.game-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(50px)';
+        card.style.transition = 'all 0.5s ease';
+        observer.observe(card);
+    });
+</script>
+
+{% endblock body %}
+
+</html>

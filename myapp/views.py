@@ -73,3 +73,7 @@ def loginUser(request):
 def logoutUser(request):
         logout(request)
         return redirect('/')
+
+
+def store(request):
+    return render(request,'store.html')

@@ -1,301 +1,200 @@
 {% extends 'base.html' %}
 
-
 {% block body %}
-{% load static%}
-<style> 
-  
+{% load static %}
 
-</style>
-<div class="container-fluid" style="
-    padding-right: 1px;
-    padding-left: 0px;
-">
-<div id="carouselExampleFade" class="carousel slide carousel-fade" data-bs-ride="carousel">
-  <div class="carousel-inner">
-    <div class="carousel-item active">
-      <img src="{% static 'E:\New folder\project1\static\h.jpg' %}"  width="500" height="600" class="d-block w-100" alt="...">
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container">
+        <div class="row min-vh-100 align-items-center">
+            <div class="col-lg-8 text-white hero-content">
+                <h1 class="display-3 fw-bold mb-4 animate-text">
+                    Welcome to <span class="gradient-text">Gaming Hub</span>
+                </h1>
+                <p class="lead mb-4 animate-text-delay">
+                    Discover the ultimate gaming experience. From latest releases to gaming guides,
+                    join our community of passionate gamers.
+                </p>
+                <div class="hero-buttons animate-text-delay-2">
+                    <a href="#featured-games" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-gamepad me-2"></i>Explore Games
+                    </a>
+                    <a href="register" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Join Community
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="carousel-item">
-      <img src="{% static 'E:\New folder\project1\static\wp6656051.jpg' %}" width="500" height="600" class="d-block w-100" alt="...">
+
+    <!-- Featured Games Section -->
+    <div class="featured-games" id="featured-games">
+        <div class="container py-5">
+            <h2 class="text-center text-white mb-5">Featured Games</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="game-card">
+                        <img src="{% static 'gta 5.jpg' %}" alt="GTA 5" class="img-fluid">
+                        <div class="game-overlay">
+                            <h4>GTA 5</h4>
+                            <a href="#a4" class="btn btn-sm btn-light">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="game-card">
+                        <img src="{% static 'pubg.jpg' %}" alt="Valorant" class="img-fluid">
+                        <div class="game-overlay">
+                            <h4>Valorant</h4>
+                            <a href="#a2" class="btn btn-sm btn-light">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="game-card">
+                        <img src="{% static 'n.jpg' %}" alt="Minecraft" class="img-fluid">
+                        <div class="game-overlay">
+                            <h4>Minecraft</h4>
+                            <a href="#a1" class="btn btn-sm btn-light">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="game-card">
+                        <img src="{% static 'h.jpg' %}" alt="Resident Evil Village" class="img-fluid">
+                        <div class="game-overlay">
+                            <h4>Resident Evil Village</h4>
+                            <a href="#a3" class="btn btn-sm btn-light">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="carousel-item">
-      <img src="{% static 'E:\New folder\project1\static\gta 5.jpg' %}"  width="500" height="600" class="d-block w-100" alt="...">
-    </div>
-  </div>
-    
- </div>
-  
-  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Previous</span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Next</span>
-  </button>
 </div>
 
-
-
-
-
-
-<h1 style="
-    position: absolute;
-    right: 726px;
-    padding: 30px;
-">  </h1>
-
-
-</body>
-</html>
-
-
-	
-
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
+    .hero-section {
+        position: relative;
+        background: url('{% static "wp6656051.jpg" %}') no-repeat center center;
+        background-size: cover;
+        min-height: 100vh;
+        overflow: hidden;
+    }
 
-.nav-link a:hover { color: #000 !important; }
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 100%);
+    }
 
-.flip-card {
-  background-color: transparent;
-  width: 300px;
-  height: 300px;
-  perspective: 1000px;
-}
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
 
-.flip-card-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  text-align: center;
-  transition: transform 0.6s;
-  transform-style: preserve-3d;
-  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
-}
+    .gradient-text {
+        background: linear-gradient(45deg, #ff3366, #ff6b6b);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
 
-.flip-card:hover .flip-card-inner {
-  transform: rotateY(180deg);
-}
+    .btn-primary {
+        background: linear-gradient(45deg, #ff3366, #ff6b6b);
+        border: none;
+        padding: 12px 30px;
+        transition: all 0.3s ease;
+    }
 
-.flip-card-front, .flip-card-back {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255,51,102,0.4);
+    }
 
-.flip-card-front {
-  background-color: #bbb;
-  color: black;
-}
+    .btn-outline-light {
+        padding: 12px 30px;
+        transition: all 0.3s ease;
+    }
 
-.flip-card-back {
-  background-color: #339966;
-  color: white;
-  transform: rotateY(180deg);
-}
+    .btn-outline-light:hover {
+        transform: translateY(-2px);
+    }
+
+    .animate-text {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .animate-text-delay {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.8s ease forwards;
+        animation-delay: 0.2s;
+    }
+
+    .animate-text-delay-2 {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.8s ease forwards;
+        animation-delay: 0.4s;
+    }
+
+    @keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .featured-games {
+        background: linear-gradient(180deg, transparent 0%, #1a1a1a 100%);
+        padding-top: 50px;
+    }
+
+    .game-card {
+        position: relative;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .game-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .game-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .game-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+        padding: 20px;
+        color: white;
+        text-align: center;
+        transform: translateY(100%);
+        transition: all 0.3s ease;
+    }
+
+    .game-card:hover .game-overlay {
+        transform: translateY(0);
+    }
+
+    .game-overlay h4 {
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+    }
 </style>
-</head>
-<body>
 
-<div class="flip-card" style="
-    position: absolute;
-    top: 845px;
-    left: 102px;
-">
-  <div class="flip-card-inner">
-    <div class="flip-card-front">
-      <img src="{% static 'E:\New folder\project1\static\X.png' %}" alt="Avatar" style="width:300px;height:300px;">
-    </div>
-    <div class="flip-card-back">
-      <img src="{% static 'E:\New folder\project1\static\X.png' %}" alt="Avatar" style="width:300px;height:300px;">  
-      
-    </div>
-  </div>
-</div>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html>
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-<body>
-
-<div class="w3-container" style="
-    position: absolute;
-    right: 124px;
-    top: 867px;
-"> 
-  <h2 id="a1">Minecraft</h2>
-  <p>London is the most populous city in the United Kingdom,
-  with a metropolitan area of over 9 million inhabitants.</p>
-  <hr>
-</div>
-
-
-<div class="flip-card" style="
-    position: absolute;
-    top: 1232px;
-    left: 102px;
-">
-  <div class="flip-card-inner">
-    <div class="flip-card-front">
-      <img src="{% static 'E:\New folder\project1\static\c.jpg' %}" alt="Avatar" style="width:300px;height:300px;">
-    </div>
-    <div class="flip-card-back">
-      <img src="{% static 'E:\New folder\project1\static\c.jpg' %}" alt="Avatar" style="width:300px;height:300px;">
-    </div>
-  </div>
-</div>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html>
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-<body>
-
-<div class="w3-container" style="
-    position: absolute;
-    right: 124px;
-    top: 1262px;
-"> 
-  <h2 id="a2">Valorant</h2>
-  <p>London is the most populous city in the United Kingdom,
-  with a metropolitan area of over 9 million inhabitants.</p>
-  <hr>
-</div>
-
-
-
-</body>
-</html>
-
-
-
-<div class="flip-card" style="
-    position: absolute;
-    top: 1614px;
-    left: 102px;
-">
-  <div class="flip-card-inner">
-    <div class="flip-card-front">
-      <img src="{% static 'E:\New folder\project1\static\images.jfif' %}" alt="Avatar" style="width:300px;height:300px;">
-    </div>
-    <div class="flip-card-back">
-      <img src="{% static 'E:\New folder\project1\static\images.jfif' %}" alt="Avatar" style="width:300px;height:300px;">
-    </div>
-  </div>
-</div>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html>
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-<body>
-
-<div class="w3-container" style="
-    position: absolute;
-    right: 124px;
-    top: 1650px;
-"> 
-  <h2 id="a3">Resident Eveil village</h2>
-  <p>London is the most populous city in the United Kingdom,
-  with a metropolitan area of over 9 million inhabitants.</p>
-  <hr>
-</div>
-
-
-
-</body>
-</html>
-
-
-<div class="flip-card" style="
-    position: absolute;
-    top: 2003px;
-    left: 102px;
-">
-  <div class="flip-card-inner">
-    <div class="flip-card-front">
-      <img src="{% static 'E:\New folder\project1\static\i.jfif' %}" alt="Avatar" style="width:300px;height:300px;">
-    </div>
-    <div class="flip-card-back">
-    <img src="{% static 'E:\New folder\project1\static\i.jfif' %}" alt="Avatar" style="width:300px;height:300px;">
-    </div>
-  </div>
-</div>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html>
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-<body>
-
-<div class="w3-container" style="
-    position: absolute;
-    right: 124px;
-    top: 2031px;
-"> 
-  <h2 id="a4">Gta 5</h2>
-  <p>London is the most populous city in the United Kingdom,
-  with a metropolitan area of over 9 million inhabitants.</p>
-  <hr>
-</div>
-
-
-
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-.footer {
-   position: relative;
-   left: 0;
-   bottom: 0;
-   width: 100%;
-   background-color: black;
-   color: white;
-   text-align: center;
-}
-</style>
-</head>
-<body>
-
-
-
-<div class="footer" style="
-    position: relative;
-    top: 1701px;
-    padding: 7px;
-    color:red;
-">
-  <p><h3> Thanks for visit ! </h3></p>
-</div>
-
-
-
-</body>
-</html> 
 {% endblock body %}

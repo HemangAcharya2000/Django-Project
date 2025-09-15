@@ -1,96 +1,385 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaming Hub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  <link rel="stylesheet" href="/Django-Project/Css/style.css">
+  {% block extra_css %}{% endblock %}
+  <style>
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 0;
+      transition: all 0.3s ease-in-out;
+      background: transparent;
+    }
+
+    .navbar.scrolled {
+      background: linear-gradient(135deg, rgba(26, 26, 26, 0.98) 0%, rgba(45, 45, 45, 0.98) 100%);
+      padding: 0.7rem 0;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+      animation: slideDown 0.5s ease-in-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .navbar-brand {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(45deg, #ff3366, #ff6b6b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding: 0 1rem;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      padding: 0.5rem 1rem !important;
+      margin: 0 0.2rem;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+      color: rgba(255, 255, 255, 0.9) !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+    }
+
+    .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .nav-link.active {
+      background-color: rgba(255, 51, 102, 0.2);
+      color: #ff3366 !important;
+    }
+
+    .dropdown-menu {
+      background: rgba(45, 45, 45, 0.95);
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      padding: 1rem 0;
+      margin-top: 1rem;
+    }
+
+    .dropdown-item {
+      color: #ffffff !important;
+      padding: 0.7rem 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown-item:hover {
+      background: linear-gradient(45deg, rgba(255, 51, 102, 0.2), rgba(255, 107, 107, 0.2));
+      transform: translateX(5px);
+    }
+
+    .user-welcome {
+      color: #4CAF50;
+      font-weight: 500;
+      margin-right: 1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .user-welcome i {
+      margin-right: 0.5rem;
+    }
+
+    .auth-buttons .nav-link {
+      margin-left: 0.5rem;
+    }
+
+    .auth-buttons .nav-link:hover {
+      background-color: #ff3366;
+      color: white !important;
+    }
+
+    @media (max-width: 991.98px) {
+      .navbar-collapse {
+        background: rgba(26, 26, 26, 0.95);
+        padding: 1rem;
+        border-radius: 10px;
+        margin-top: 1rem;
+      }
+    }
+  </style>
+
+<body class="{% block body_class %}{% endblock %}">
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="/"><i class="fas fa-gamepad me-2"></i>GAMING HUB</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/"><i class="fas fa-home me-1"></i>Home</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="info" id="navbarDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              <i class="fas fa-info-circle me-1"></i>Info
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="#a1"><i class="fas fa-cube me-2"></i>Minecraft</a></li>
+              <li><a class="dropdown-item" href="#a2"><i class="fas fa-crosshairs me-2"></i>Valorant</a></li>
+              <li><a class="dropdown-item" href="#a3"><i class="fas fa-biohazard me-2"></i>Resident Evil Village</a>
+              </li>
+              <li><a class="dropdown-item" href="#a4"><i class="fas fa-car me-2"></i>GTA 5</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact"><i class="fas fa-envelope me-1"></i>Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="store"><i class="fas fa-store me-1"></i>Store</a>
+          </li>
+        </ul>
+
+        <div class="auth-buttons">
+          {% if user.is_authenticated %}
+          <div class="user-welcome">
+            <i class="fas fa-user-circle"></i>Hello, {{user.username}}
+          </div>
+          <a class="nav-link d-inline-block" href="logout"><i class="fas fa-sign-out-alt me-1"></i>Logout</a>
+          {% else %}
+          <a class="nav-link d-inline-block" href="register"><i class="fas fa-user-plus me-1"></i>Register</a>
+          <a class="nav-link d-inline-block" href="login"><i class="fas fa-sign-in-alt me-1"></i>Login</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- </style> -->
+
+  <!-- for alert messages -->
+
+  <!-- {% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert"
+    style="border-radius: 12px; margin: 1rem 0; background: linear-gradient(to right, rgba(43, 49, 68, 0.1), rgba(43, 49, 68, 0.05)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
+    <strong>{{ message }}!</strong>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+  {% endif %} -->
+
+  {% block body %}
+
+  {% endblock body %}
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+    crossorigin="anonymous"></script>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.querySelector('.navbar');
+    let lastScrollTop = 0;
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+      // Add scrolled class when page is scrolled
+      if (scrollTop > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      // Store the last scroll position
+      lastScrollTop = scrollTop;
+    });
+
+    // Add animation classes to nav items
+    document.querySelectorAll('.nav-link').forEach((link, index) => {
+      link.style.animation = `fadeInDown 0.5s ease forwards ${index * 0.1}s`;
+      link.style.opacity = '0';
+    });
+
+    // Add @keyframes for nav items animation
+    const style = document.createElement('style');
+    style.textContent = `
+          @keyframes fadeInDown {
+            from {
+              opacity: 0;
+              transform: translateY(-20px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+        `;
+    document.head.appendChild(style);
+  </script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <!doctype html>
+<html lang="en">
+  <head> -->
+<!-- Required meta tags -->
+<!-- <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"> -->
+
+<!-- Bootstrap CSS -->
+<!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
 
     <title>  Gaming Hub</title>
   </head>
-  <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#" >GAMING HUB</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="/" style ='color : rgb(255, 255, 255); '>Home</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="info" style ='color : red;'id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Info
-          </a>
-          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-           <div class="dropdown-content">
-            
-            <li><a class="dropdown-item" href="#a1"style ='color : black;'>Minecraft</a></li>
-             <li><a class="dropdown-item" href="#a2"style ='color : black;'>Valorant</a></li>
-              <li><a class="dropdown-item" href="#a3"style ='color : black;'>Resident Eveil village</a></li>
-               <li><a class="dropdown-item" href="#a4"style ='color : black;'>Gta 5</a></li>
-          </ul>
-        </li>
-            
-        <li class="nav-item">
-          <a class="nav-link" href="contact" style ='color : rgb(255, 255, 255);'>Contact</a>
-        </li> 
-        
-        {% if user.is_authenticated %}
-        <li style ="color:MediumSeaGreen;position: relative;bottom: -7px;right: -1000px;"> Hello,{{user.username}}</li>
-        <li class="nav-item">
-          <a class="nav-link" href="logout">Logout</a>
-        </li>
-        {% else %}
-              
-        <li class="nav-item">
-          <a class="nav-link" href="register" style ='color : rgb(255, 255, 255);'>Register</a>
-        </li>
-         <li class="nav-item">
-          <a class="nav-link" href="login" style ='color : rgb(255, 255, 255);'>Login</a>
-        </li>
-        {% endif %}
-       
-      </ul>
-      
-    </div>
-  </div>
-</nav>
-
-<style>
-  ul.navbar-nav.me-auto.mb-2.mb-lg-0 {
-    position: relative;
-    right: -30px;
-}
-
-</style>
-
-{% if messages %}
-   {% for message in messages %}
-<div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style=" border-radius: 0px; ">
-  <strong>{{ message }}!</strong> 
-  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-</div>
-   {% endfor %}
-{% endif %}
-
-{% block body %}
-
-{% endblock body %}
+  <body> -->
 
 
-    <!-- Optional JavaScript; choose one of the two! -->
+<!-- Optional JavaScript; choose one of the two! -->
 
-    <!-- Option 1: Bootstrap Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-gtEjrD/SeCtmISkJkNUaaKMoLD0//ElJ19smozuHV6z3Iehds+3Ulb9Bn9Plx0x4" crossorigin="anonymous"></script>
+<!-- Option 1: Bootstrap Bundle with Popper -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-gtEjrD/SeCtmISkJkNUaaKMoLD0//ElJ19smozuHV6z3Iehds+3Ulb9Bn9Plx0x4" crossorigin="anonymous"></script> -->
 
-    <!-- Option 2: Separate Popper and Bootstrap JS -->
-    <!--
+<!-- Option 2: Separate Popper and Bootstrap JS -->
+<!--
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.min.js" integrity="sha384-Atwg2Pkwv9vp0ygtn1JAojH0nYbwNJLPhwyoVbhoPwBhjQPR5VtM2+xf0Uwh9KtT" crossorigin="anonymous"></script>
     -->
- 
